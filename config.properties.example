@@ -1,0 +1,6 @@
+# Bu dosyayı kopyalayın: config.properties
+# config.properties Git'e eklenmez (.gitignore)
+
+db.url=jdbc:mysql://localhost:3306/kitaplik
+db.user=root
+db.password=BURAYA_SIFRENIZ

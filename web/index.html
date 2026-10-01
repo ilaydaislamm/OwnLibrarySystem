@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyLibrary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>MyLibrary</h1>
+        <p></p>
+      </div>
+      <span id="status" class="status">Bağlanıyor…</span>
+      <div class="stats">
+        <div><strong id="stat-total">0</strong><span>Toplam</span></div>
+        <div><strong id="stat-read">0</strong><span>Okundu</span></div>
+        <div><strong id="stat-unread">0</strong><span>Okunmadı</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <section>
+        <h2>Liste</h2>
+        <div class="filters">
+          <button type="button" class="filter active" data-filter="all">Tüm kitaplar</button>
+          <button type="button" class="filter" data-filter="read">Okunan</button>
+          <button type="button" class="filter" data-filter="unread">Okunmayan</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Kategori</h2>
+        <p class="hint"></p>
+                <input list="kategoriler" id="category" class="select-field" aria-label="Kategori filtresi" placeholder="Kategori ara veya seç...">
+        <datalist id="kategoriler">
+          <option value="Klasik-Roman">
+          <option value="Türk-Klasik">
+          <option value="Roman">
+          <option value="Çizgi Roman">
+          <option value="Psikoloji">
+          <option value="Kişisel Gelişim">
+          <option value="Tarih">
+          <option value="Araştırma">
+        </datalist>
+      </section>
+
+      <section>
+        <h2>Yazar</h2>
+        <p class="hint"></p>
+        <input list="yazarlar" id="author" class="select-field" aria-label="Yazar filtresi" placeholder="Yazar ara veya seç...">
+              <datalist id="yazarlar">
+                <option value="Jack London">
+                <option value="Sabahattin Ali">
+                <option value="Cengiz Aytmatov">
+                <option value="Jane Austen">
+                <option value="Fyodor Dostoyevski">
+                <option value="Charles Dickens">
+                <option value="Fakir Baykurt">
+                <option value="Oscar Wilde">
+                <option value="Michael Dante DiMartino">
+                <option value="Jules Verne">
+                <option value="Franz Kafka">
+                </option>
+              </datalist>
+      </section>
+
+      <section>
+        <h2>Kitap ekle</h2>
+        <form id="form-add">
+          <label>Kitap adı<input type="text" id="in-name" required></label>
+          <label>Yazar<input type="text" id="in-author" required></label>
+          <label>Kategori
+            <input type="text" id="in-category" required placeholder="Örn. Roman, Klasik-Roman" autocomplete="off">
+          </label>
+          <label class="check"><input type="checkbox" id="in-read"> Okundu</label>
+          <button type="submit" class="btn-primary">Ekle</button>
+        </form>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div class="main-head">
+        <h2 id="title">Tüm kitaplar</h2>
+        <span id="count" class="count">0 kitap</span>
+      </div>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty hidden">Kitap bulunamadı.</p>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
