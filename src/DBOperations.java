@@ -8,7 +8,7 @@ import java.util.Properties;
 public class DBOperations {
     private String userName = "root";
     private String password = "";
-    private String dbUrl = "jdbc:mysql://localhost:3306/kitaplik";
+    private String dbUrl = "kitaplik";
 
     public DBOperations() {
         loadConfig();
